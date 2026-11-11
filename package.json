@@ -13,12 +13,12 @@
     "modified-times": "node scripts/update-modified-times.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
+    "@astrojs/markdown-remark": "^7.3.7",
     "@astrojs/mdx": "^7.0.8",
-    "@astrojs/node": "^11.1.5",
+    "@astrojs/node": "^11.1.12",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.2",
+    "astro": "^7.4.10",
     "lite-youtube-embed": "^0.3.4",
     "mdast-util-to-string": "^4.0.0",
     "reading-time": "^1.5.0",
