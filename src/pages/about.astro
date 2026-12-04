@@ -77,24 +77,9 @@ const experience = [
 				</p>
 			</div>
 			<p>
-				Below is an overview of my ~{workExperienceInYears} years of work
-				experience, including internships while studying:
+				I have about ~{workExperienceInYears} years of work
+				experience, this includes internships while studying.
 			</p>
-			<ol class="experience">
-				{
-					experience.map((job) => (
-						<li class:list={{ current: !job.end }}>
-							<span class="period">
-								{formatDate(job.start)} – {job.end ? formatDate(job.end) : "now"}
-							</span>
-							<span class="role">{job.role}</span>
-							<span class="company">
-								{job.company} · {job.type}
-							</span>
-						</li>
-					))
-				}
-			</ol>
 		</main>
 		<Footer />
 	</body>
