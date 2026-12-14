@@ -5,8 +5,7 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Thymen van Scheppingen<span class="one-line"> - </span>
-	<br />
+	&copy; {today.getFullYear()} Thymen van Scheppingen <br />
 	<a href="/privacy-policy">Privacy Policy</a> - <a
 		href="https://github.com/tcvscheppingen"
 		class="icon-link"
@@ -17,32 +16,11 @@ const today = new Date();
 </footer>
 
 <style>
-	/* A strip in the colors of the dwm bar */
 	footer {
-		padding: 0.8em var(--gap-x);
-		background: var(--bar-bg);
-		border-top: 1px solid var(--bar-line);
+		padding: 1.5em 1em 1.5em 1em;
+		background: linear-gradient(var(--gray-gradient)) no-repeat;
 		color: rgb(var(--gray));
-		font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-		font-size: 14px;
-		line-height: 1.7;
 		text-align: center;
-	}
-	/* On a desktop the footer is a bar at the bottom of the screen (see
-	   global.css), so it fits on one line */
-	.one-line {
-		display: none;
-	}
-	@media (min-width: 721px) {
-		footer {
-			padding: 0.4em var(--gap-x);
-		}
-		.one-line {
-			display: inline;
-		}
-		br {
-			display: none;
-		}
 	}
 	.icon-link {
 		display: inline-flex;

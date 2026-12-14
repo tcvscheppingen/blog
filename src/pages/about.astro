@@ -3,7 +3,6 @@ import AboutHeroImage from "../assets/me.jpeg";
 import BaseHead from "../components/BaseHead.astro";
 import Footer from "../components/Footer.astro";
 import NavBar from "../components/NavBar.astro";
-import TerminalPrompt from "../components/TerminalPrompt.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import { Image } from "astro:assets";
 
@@ -12,26 +11,12 @@ function getDurationInYears(startDate: Date, endDate: Date) {
 	return timeDifference / (1000 * 60 * 60 * 24) / 365;
 }
 
-// "Oct 2025"
-function formatDate(date: Date) {
-	return date.toLocaleDateString("en-GB", { year: "numeric", month: "short" });
-}
-
 const workExperienceStartingDate = new Date(2021, 1, 3);
 const currentDate = new Date(Date.now());
 const workExperienceInYears = Math.round(
 	getDurationInYears(workExperienceStartingDate, currentDate),
 );
 
-// Newest first; no end date means the current job
-const experience = [
-	{ company: "Intus Workforce Solutions", role: "Software Developer", type: "Full time", start: new Date(2025, 9, 1) },
-	{ company: "Intus Workforce Solutions", role: "Software Tester", type: "Full time", start: new Date(2024, 8, 1), end: new Date(2025, 9, 30) },
-	{ company: "Nederlandse Voedsel- en Warenautoriteit", role: "Software Developer", type: "Internship", start: new Date(2024, 1, 1), end: new Date(2024, 5, 30) },
-	{ company: "Intus Workforce Solutions", role: "Software Developer", type: "Internship", start: new Date(2023, 8, 1), end: new Date(2024, 0, 31) },
-	{ company: "Q2-software", role: "Laravel Developer", type: "Part time", start: new Date(2022, 6, 1), end: new Date(2024, 7, 31) },
-	{ company: "Cellro | CNC Automation", role: "Software Developer", type: "Internship", start: new Date(2022, 2, 1), end: new Date(2022, 6, 31) },
-];
 ---
 
 <!doctype html>
@@ -46,7 +31,6 @@ const experience = [
 	<body>
 		<NavBar />
 		<main>
-			<TerminalPrompt />
 			<h2>About me</h2>
 			<div>
 				<Image
@@ -100,55 +84,6 @@ const experience = [
 		justify-content: center;
 		align-items: center;
 		padding-top: 20px;
-	}
-
-	/* Work experience as a timeline: a steel-blue line with a dot per job,
-	   filled for the current one */
-	.experience {
-		list-style: none;
-		margin: 1em auto 0;
-		padding: 0;
-	}
-	.experience li {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		padding: 0 0 1.4em 1.6em;
-		border-left: 2px solid var(--accent-line);
-		margin-left: 6px;
-	}
-	.experience li:last-child {
-		border-left-color: transparent;
-		padding-bottom: 0;
-	}
-	.experience li::before {
-		content: "";
-		position: absolute;
-		left: -8px;
-		top: 0.35em;
-		width: 10px;
-		height: 10px;
-		border-radius: 50%;
-		border: 2px solid var(--accent-line);
-		background: var(--bg);
-	}
-	.experience li.current::before {
-		background: var(--accent);
-	}
-	.period {
-		font-family: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
-		font-size: 0.75em;
-		line-height: 1.6;
-		color: rgb(var(--gray));
-	}
-	.role {
-		color: rgb(var(--black));
-		font-weight: 700;
-		line-height: 1.4;
-	}
-	.company {
-		font-size: 0.9em;
-		color: rgb(var(--gray));
 	}
 
 	object.email {

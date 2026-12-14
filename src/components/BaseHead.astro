@@ -45,6 +45,8 @@ const ogImageURL = new URL(ogImage.src, Astro.site);
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 ---
 
+<script is:inline src="/theme-init.js"></script>
+
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -61,10 +63,6 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 <meta name="generator" content={Astro.generator} />
 
 <Font cssVariable="--font-atkinson" preload />
-
-<!-- Restores the saved dwm layout before the page is drawn; it has to block
-     rendering, so no defer or module. The privacy policy mentions it -->
-<script is:inline src="/layout.js"></script>
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

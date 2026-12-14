@@ -1,85 +1,78 @@
-/* Steel Prism theme, with the colors of the DARBS Helix theme: blue keywords,
-   cyan types, mint strings, violet constants; red and yellow for deleted
-   lines and warnings. The colors come from the theme tokens in global.css, so
-   code follows light and dark mode. (Prism replaces Shiki, which relies on
-   inline styles incompatible with a strict Content-Security-Policy.) */
+/* GitHub Dark-inspired Prism theme (replaces Shiki, which relies on
+   inline styles incompatible with a strict Content-Security-Policy) */
 
 pre[class*="language-"],
 code[class*="language-"] {
-	color: rgb(var(--gray-dark));
+	color: #c9d1d9;
 	background: none;
 }
 
 pre[class*="language-"] {
-	background-color: var(--code-bg);
+	background-color: #24292e;
 }
 
-/* fg_dim instead of Steel's comment grey, which is too faint on code-bg */
 .token.comment {
-	color: rgb(var(--gray));
+	color: #6a737d;
 	font-style: italic;
 }
 
 .token.punctuation,
 .token.operator,
 .token.assign-left {
-	color: rgb(var(--gray));
+	color: #c9d1d9;
 }
 
 .token.keyword,
-.token.atrule,
-.token.tag {
-	color: var(--accent);
+.token.important,
+.token.atrule {
+	color: #f97583;
 }
 
-.token.important {
-	color: var(--yellow);
-}
-
-.token.function {
-	color: rgb(var(--black));
-}
-
-.token.class-name,
-.token.builtin,
-.token.selector,
-.token.regex {
-	color: var(--cyan);
+.token.function,
+.token.class-name {
+	color: #b392f0;
 }
 
 .token.string,
 .token.char,
 .token.attr-value,
-.token.inserted {
-	color: var(--green);
+.token.regex {
+	color: #9ecbff;
 }
 
 .token.number,
 .token.boolean,
 .token.constant,
 .token.symbol {
-	color: var(--violet);
+	color: #79b8ff;
+}
+
+.token.builtin,
+.token.tag,
+.token.selector {
+	color: #85e89d;
 }
 
 .token.variable,
 .token.parameter,
 .token.environment,
-.token.property {
-	color: rgb(var(--gray-dark));
-}
-
-.token.attr-name,
-.token.entity,
-.token.url {
-	color: var(--accent-hover);
-}
-
-.token.url {
-	text-decoration: underline;
+.token.property,
+.token.attr-name {
+	color: #ffab70;
 }
 
 .token.deleted {
-	color: var(--red);
+	color: #f97583;
+}
+
+.token.inserted {
+	color: #85e89d;
+}
+
+.token.entity,
+.token.url {
+	color: #9ecbff;
+	text-decoration: underline;
 }
 
 .token.bold {

@@ -4,54 +4,59 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
-/* The site looks like a DARBS desktop: the dwm bar on top, the DARBS
-   wallpaper behind it, and every page in one terminal window, like a single
-   window in dwm.
-   Colors: Steel, the DARBS palette. Neutral greys with one steel-blue accent,
-   plus the syntax colors of its Helix theme: blue for links and navigation,
-   cyan for tags, mint for code, violet for quotes; red and yellow only for
-   errors and warnings in code. The accent #3d7ab8 is for lines and borders:
-   it is too dark for text, so links use Steel's lighter blues. */
 :root {
+	--accent: #428b8a;
+	--orange: #f69838;
+	--accent-dark: #000d8a;
+	--black: 15, 18, 25;
+	--gray: 96, 115, 159;
+	--gray-light: 229, 233, 240;
+	--gray-dark: 34, 41, 57;
+	--bg: #ffffff;
+	--gray-gradient: rgba(var(--gray-light), 50%), var(--bg);
+	--box-shadow:
+		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
+		0 16px 32px rgba(var(--gray), 33%);
+	color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+	a {
+		color: var(--orange);
+		text-decoration: none;
+		text-decoration-color: var(--accent);
+	}
+
+	a:hover {
+		color: var(--accent);
+		text-decoration-thickness: 1.5pt;
+	}
+
 	color-scheme: dark;
-	--accent: #5b8fc7;
-	--accent-hover: #74a5da;
-	--accent-line: #3d7ab8;
-	--cyan: #5ea7b5;
-	--green: #6fa392;
-	--violet: #8f7fc2;
-	--red: #c25d5d;
-	--yellow: #c4a35e;
-	--selection: #263547;
-	--code-bg: #1f1f1f;
-	/* The navbar, styled after the dwm bar; the selected tag is a little
-	   deeper than the accent so white text on it stays readable */
-	--bar-bg: #111111;
-	--bar-fg: #c6c6c6;
-	--bar-line: #2a2a2a;
-	--bar-height: 40px;
-	--sel-bg: #3672ad;
-	--sel-fg: #ffffff;
-	/* The terminal window: st at 85% opacity over the wallpaper */
-	--term-bg: rgba(21, 21, 21, 0.85);
-	--term-border: 3px;
-	/* dwm's border for windows without focus */
-	--term-border-unfocused: #444444;
-	/* dwm's gaps in DARBS: 10px top and bottom, 30px at the sides */
-	--gap-y: 10px;
-	--gap-x: 30px;
-	--bg: #151515;
-	--black: 232, 232, 232;
-	--gray: 138, 138, 138;
-	--gray-light: 42, 42, 42;
-	--gray-dark: 198, 198, 198;
+	--bg: #14161c;
+	--black: 235, 238, 245;
+	--gray: 148, 163, 184;
+	--gray-light: 45, 51, 66;
+	--gray-dark: 225, 228, 235;
+	--gray-gradient: var(--bg), var(--bg);
 	--box-shadow:
 		0 2px 6px rgba(0, 0, 0, 40%), 0 8px 24px rgba(0, 0, 0, 45%),
 		0 16px 32px rgba(0, 0, 0, 45%);
 }
 
-::selection {
-	background: var(--selection);
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		color-scheme: dark;
+		--bg: #14161c;
+		--black: 235, 238, 245;
+		--gray: 148, 163, 184;
+		--gray-light: 45, 51, 66;
+		--gray-dark: 225, 228, 235;
+		--gray-gradient: var(--bg), var(--bg);
+		--box-shadow:
+			0 2px 6px rgba(0, 0, 0, 40%), 0 8px 24px rgba(0, 0, 0, 45%),
+			0 16px 32px rgba(0, 0, 0, 45%);
+	}
 }
 
 body {
@@ -60,6 +65,9 @@ body {
 	padding: 0;
 	text-align: left;
 	background-color: var(--bg);
+	background-image: linear-gradient(var(--gray-gradient));
+	background-repeat: no-repeat;
+	background-size: 100% 600px;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
@@ -67,271 +75,11 @@ body {
 	line-height: 1.7;
 }
 
-/* The wallpaper stays put while the page scrolls. "Cosmic Cliffs" in the
-   Carina Nebula by NASA, ESA, CSA and STScI (public domain); smaller on
-   small screens */
-body::before {
-	content: "";
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	background: var(--bg) url("/wallpaper.jpg") center / cover no-repeat;
-	pointer-events: none;
-}
-
-@media (max-width: 720px) {
-	body::before {
-		background-image: url("/wallpaper-small.jpg");
-	}
-}
-
-/* Every page is one terminal window filling the screen. The window spans the
-   full width; its content takes a share of it (--content-share, in cqi: % of
-   the window's width), so the text grows and shrinks with the window when the
-   layout changes. It never gets narrower than --content-width, unless the
-   window itself is. A page can change both. The prompt line stays at the top
-   left. */
 main {
-	--content-width: 480px;
-	--content-share: 55cqi;
-	container-type: inline-size;
-	min-height: calc(100vh - var(--bar-height) - 2 * var(--gap-y));
-	box-sizing: border-box;
-	margin: var(--gap-y) var(--gap-x);
-	padding: 1em 1.4em 3em;
-	background: var(--term-bg);
-	border: var(--term-border) solid var(--accent-line);
-}
-
-main > :not(.prompt) {
-	max-width: min(100%, max(var(--content-width), var(--content-share)));
-	margin-left: auto;
-	margin-right: auto;
-}
-
-/* Images directly in the window (the home page's) are centered too */
-main > img {
-	display: block;
-}
-
-/* The easter egg: clicking []= in the navbar switches dwm layouts */
-main {
-	transition: margin 0.25s ease, max-width 0.25s ease, border-width 0.25s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	main {
-		transition: none;
-	}
-}
-
-/* [M] monocle: fullscreen, no gaps or border */
-:root[data-layout="monocle"] main {
-	margin: 0;
-	border-width: 0;
-	min-height: calc(100vh - var(--bar-height));
-}
-
-/* |M| centered master: a narrower window in the middle */
-:root[data-layout="centeredmaster"] main {
-	margin-left: max(var(--gap-x), calc((100% - 1100px) / 2));
-	margin-right: max(var(--gap-x), calc((100% - 1100px) / 2));
-}
-
-/* ><> floating: a smaller window with a shadow */
-:root[data-layout="floating"] main {
-	max-width: 1000px;
-	min-height: 0;
-	margin: 60px auto;
-	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
-}
-
-/* More windows: ? opens the keybinds and f fastfetch, each in a new terminal
-   (Keybinds.astro, Fastfetch.astro). They go in the stack, #stack. Like in
-   dwm the focused window gets the blue border */
-:root[data-stack][data-focus="stack"] main,
-#stack > :not(.focused) {
-	border-color: var(--term-border-unfocused);
-}
-
-#stack[hidden] {
-	display: none;
-}
-
-/* The windows float on phones and in ><>, where there is no room or no
-   tiling; more than one go under each other */
-#stack {
-	position: fixed;
-	top: calc(50% + var(--bar-height) / 2);
-	left: 50%;
-	z-index: 15;
-	display: flex;
-	flex-direction: column;
-	gap: var(--gap-y);
-	width: min(640px, calc(100vw - 2 * var(--gap-x)));
-	max-height: calc(100dvh - var(--bar-height) - 4 * var(--gap-y));
-	transform: translate(-50%, -50%);
-}
-
-#stack > * {
-	flex: 0 1 auto;
-	min-height: 0;
-	/* Opaque, or the page shows through the text */
-	background: var(--bg);
-	box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
-}
-
-/* Windows get focus with h, l and clicks (Keybinds.astro), so the arrow keys
-   and space scroll them; dwm shows that with the border, not an outline */
-main:focus {
-	outline: none;
-}
-
-@media (min-width: 721px) {
-	/* The page doesn't scroll, like a screen in dwm: the bar on top, the
-	   footer as a second bar at the bottom, and the windows in between, each
-	   scrolling on its own. Phones scroll the page, as nothing tiles there */
-	body {
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr) auto;
-		grid-template-columns: minmax(0, 1fr);
-		height: 100vh;
-		height: 100dvh;
-		overflow: hidden;
-	}
-	body > :is(header, footer) {
-		grid-column: 1 / -1;
-	}
-	main,
-	#stack-area {
-		grid-row: 2;
-	}
-	/* Or in ><> the page window would go next to the floating windows */
-	main {
-		grid-column: 1;
-	}
-	/* The same specificity as the layouts' min-height, so this wins */
-	main,
-	:root[data-layout] main {
-		min-height: 0;
-	}
-	main,
-	#stack > * {
-		overflow-y: auto;
-		scrollbar-width: thin;
-		scrollbar-color: rgb(var(--gray)) transparent;
-	}
-
-	/* ><> floating: the window is as tall as its text, up to the screen. The
-	   width is needed, as with auto margins a grid item shrinks to fit its
-	   content, and main's container query hides that */
-	:root[data-layout="floating"] main {
-		width: 100%;
-		align-self: start;
-		max-height: calc(100% - 120px);
-	}
-
-	/* Without windows in the stack there is nothing to tile */
-	:root:not([data-stack]) #stack-area {
-		display: none;
-	}
-	/* In ><> the windows float over the page window, between the two bars */
-	:root[data-layout="floating"] #stack-area {
-		grid-area: 2 / 1;
-		z-index: 15;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 0;
-		pointer-events: none;
-	}
-	:root[data-layout="floating"] #stack {
-		position: static;
-		max-height: calc(100% - 4 * var(--gap-y));
-		transform: none;
-		pointer-events: auto;
-	}
-
-	/* []= tile and |M| centered master (which with only a stack on one side
-	   is the same as tile): the page is the master on the left, taking 55% of
-	   the screen (dwm's mfact), the stack is on the right. Its windows share
-	   its height equally */
-	:root[data-stack]:not([data-layout="floating"]) body {
-		grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-	}
-	:root[data-stack]:not([data-layout="floating"]) main {
-		margin-left: var(--gap-x);
-		margin-right: 0;
-	}
-	:root[data-stack]:not([data-layout="floating"]) #stack-area {
-		display: flex;
-		flex-direction: column;
-		min-height: 0;
-	}
-	:root[data-stack]:not([data-layout="floating"]) #stack {
-		position: static;
-		flex: 1;
-		width: auto;
-		min-height: 0;
-		max-height: none;
-		margin: var(--gap-y) var(--gap-x) var(--gap-y) var(--gap-y);
-		transform: none;
-	}
-	:root[data-stack]:not([data-layout="floating"]) #stack > * {
-		flex: 1 1 0;
-		background: var(--term-bg);
-		box-shadow: none;
-	}
-
-	/* |M| centered master with two windows in the stack: the master in the
-	   middle, the top of the stack on the right and the next one on the left,
-	   like dwm's centeredmaster. Only on wide screens: on smaller ones the
-	   side windows would be too narrow, so it stays like tile */
-	@media (min-width: 1200px) {
-		:root[data-layout="centeredmaster"][data-stack="2"] body {
-			grid-template-columns: minmax(0, 22.5fr) minmax(0, 55fr) minmax(0, 22.5fr);
-		}
-		:root[data-layout="centeredmaster"][data-stack="2"] main {
-			grid-column: 2;
-			margin-left: 0;
-			margin-right: 0;
-		}
-		/* The windows become grid cells themselves */
-		:root[data-layout="centeredmaster"][data-stack="2"] :is(#stack-area, #stack) {
-			display: contents;
-		}
-		:root[data-layout="centeredmaster"][data-stack="2"] #stack > * {
-			grid-row: 2;
-			margin: var(--gap-y);
-		}
-		:root[data-layout="centeredmaster"][data-stack="2"] #stack > [data-slot="0"] {
-			grid-column: 3;
-			margin-right: var(--gap-x);
-		}
-		:root[data-layout="centeredmaster"][data-stack="2"] #stack > [data-slot="1"] {
-			grid-column: 1;
-			margin-left: var(--gap-x);
-		}
-	}
-
-	/* [M] monocle: only the focused window is shown, fullscreen */
-	:root[data-layout="monocle"][data-stack] body {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	:root[data-layout="monocle"][data-stack][data-focus="stack"] main,
-	:root[data-layout="monocle"][data-stack][data-focus="master"] #stack-area,
-	:root[data-layout="monocle"] #stack > :not(.focused) {
-		display: none;
-	}
-	:root[data-layout="monocle"][data-stack] main {
-		margin: 0;
-	}
-	:root[data-layout="monocle"][data-stack] #stack {
-		margin: 0;
-	}
-	:root[data-layout="monocle"][data-stack] #stack > * {
-		border-width: 0;
-	}
+	width: 720px;
+	max-width: calc(100% - 2em);
+	margin: auto;
+	padding: 3em 1em;
 }
 
 h1,
@@ -376,9 +124,8 @@ a {
 }
 
 a:hover {
-	color: var(--accent-hover);
 	text-decoration: underline;
-	text-decoration-color: var(--accent-line);
+	text-decoration-color: var(--orange);
 	text-decoration-thickness: 1.5pt;
 }
 
@@ -388,10 +135,6 @@ p {
 
 .prose p {
 	margin-bottom: 2em;
-}
-
-.prose li::marker {
-	color: var(--accent);
 }
 
 .prose img {
@@ -420,7 +163,6 @@ img {
 
 code {
 	padding: 2px 5px;
-	color: var(--green);
 	background-color: rgb(var(--gray-light));
 	border-radius: 2px;
 }
@@ -437,7 +179,7 @@ pre>code {
 }
 
 blockquote {
-	border-left: 4px solid var(--violet);
+	border-left: 4px solid var(--accent);
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
@@ -453,12 +195,8 @@ hr {
 		font-size: 18px;
 	}
 
-	:root {
-		--gap-x: 10px;
-	}
-
 	main {
-		padding: 0.8em 1em 2em;
+		padding: 1em;
 	}
 
 	h1 {
